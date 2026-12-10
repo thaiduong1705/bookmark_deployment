@@ -13,6 +13,11 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-postgres}"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
 
   bookmark_service:
     container_name: bookmark_service
@@ -27,7 +32,8 @@ services:
     container_name: bookmark_migrate
     image: thaiduong1705/bookmark_service:latest
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     env_file:
       - ./bookmark_service/.env
 
