@@ -21,7 +21,7 @@ services:
 
   bookmark_service:
     container_name: bookmark_service
-    image: thaiduong1705/bookmark_service:v1.8.0
+    image: thaiduong1705/bookmark_service:latest
     depends_on:
       redis:
         condition: service_started
