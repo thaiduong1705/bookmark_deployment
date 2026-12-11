@@ -23,7 +23,8 @@ services:
     container_name: bookmark_service
     image: thaiduong1705/bookmark_service:v1.8.0
     depends_on:
-      redis
+      redis:
+        condition: service_started
       postgres:
         condition: service_healthy
     env_file:
