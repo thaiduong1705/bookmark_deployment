@@ -32,9 +32,9 @@ services:
     volumes:
       - ./bookmark_service/jwt:/app/jwt:ro
 
-  bookmark_migrate:
-    container_name: bookmark_migrate
-    image: thaiduong1705/bookmark_service:latest
+  migrate:
+    container_name: migrate
+    image: thaiduong1705/bookmark_migrate:latest
     depends_on:
       postgres:
         condition: service_healthy
