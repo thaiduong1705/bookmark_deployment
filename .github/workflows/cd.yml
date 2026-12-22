@@ -8,11 +8,9 @@ on:
       bookmark_version:
         description: "bookmark_service / bookmark_migrate image tag (e.g. v1.9.0)"
         type: string
-        default: latest
       user_version:
         description: "user_service / user_migrate image tag (e.g. v1.2.0)"
         type: string
-        default: latest
 
 jobs:
   cd-pipeline:
