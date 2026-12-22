@@ -19,7 +19,7 @@ jobs:
             set -e
             cd ~/bookmark_deployment
             git pull
-            docker compose down
+            docker compose down --remove-orphans
             docker compose up -d 
             docker image prune -f -a
           EOF
