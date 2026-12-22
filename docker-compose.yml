@@ -48,7 +48,7 @@ services:
 
   bookmark_service:
     container_name: bookmark_service
-    image: thaiduong1705/bookmark_service:latest
+    image: thaiduong1705/bookmark_service:${BOOKMARK_VERSION:-latest}
     restart: unless-stopped
     depends_on:
       bookmark_migrate:
@@ -64,7 +64,7 @@ services:
     
   user_service:
     container_name: user_service
-    image: thaiduong1705/user_service:latest
+    image: thaiduong1705/user_service:${USER_VERSION:-latest}
     restart: unless-stopped
     depends_on:
       user_migrate:
@@ -80,7 +80,7 @@ services:
 
   bookmark_migrate:
     container_name: bookmark_migrate
-    image: thaiduong1705/bookmark_migrate:latest
+    image: thaiduong1705/bookmark_migrate:${BOOKMARK_VERSION:-latest}
     depends_on:
       bookmark_postgres:
         condition: service_healthy
@@ -89,7 +89,7 @@ services:
       
   user_migrate:
     container_name: user_migrate
-    image: thaiduong1705/user_migrate:latest
+    image: thaiduong1705/user_migrate:${USER_VERSION:-latest}
     depends_on:
       user_postgres:
         condition: service_healthy
